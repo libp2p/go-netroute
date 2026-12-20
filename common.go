@@ -103,10 +103,10 @@ func (r *router) RouteWithSrc(input net.HardwareAddr, src, dst net.IP) (iface *n
 		return
 	}
 
-	// Interfaces are 1-indexed, but we store them in a 0-indexed array.
 	correspondingIface, ok := r.ifaces[ifaceIndex]
 	if !ok {
-		err = errors.New("Route refereced unknown interface")
+		err = errors.New("Route referenced unknown interface")
+		return
 	}
 	iface = &correspondingIface
 
@@ -126,8 +126,7 @@ func (r *router) route(routes []*rtInfo, input net.HardwareAddr, src, dst net.IP
 	if input != nil {
 		for i, iface := range r.ifaces {
 			if bytes.Equal(input, iface.HardwareAddr) {
-				// Convert from zero- to one-indexed.
-				inputIndex = uint32(i + 1)
+				inputIndex = uint32(i)
 				break
 			}
 		}
